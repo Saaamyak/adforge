@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADForge | Architecture</title>
+<style>
+:root{--bg:#f4f6f9;--ink:#1b2430;--mut:#5b6675;--line:#c9d2dd;--card:#fff;--blue:#0f5fa8;--blue2:#e7f0fa;--teal:#0e7c74;--teal2:#e3f4f2;--amber:#9a5b00;--amber2:#fff3df;--vio:#5a3fa0;--vio2:#efeafb;--gray2:#eef1f5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+header{background:#13263b;color:#fff;padding:22px 32px}
+header h1{margin:0;font-size:22px;font-weight:600}
+header p{margin:4px 0 0;color:#b9c7d6;font-size:14px}
+main{max-width:1180px;margin:0 auto;padding:24px 24px 48px}
+section{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:20px 22px;margin:0 0 22px}
+h2{margin:0 0 4px;font-size:17px}
+.lead{margin:0 0 14px;color:var(--mut);font-size:14px}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+.legend{display:flex;flex-wrap:wrap;gap:14px;margin-top:12px;font-size:13px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c);border:1px solid var(--b)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 10px;border-bottom:1px solid var(--gray2);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+code{font-family:Consolas,"SF Mono",Menlo,monospace;font-size:13px;background:var(--gray2);padding:1px 4px;border-radius:3px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:var(--blue2);border-radius:6px;padding:10px 12px}
+.stat b{display:block;font-size:22px;color:var(--blue)}
+.stat small{color:var(--mut)}
+footer{text-align:center;color:var(--mut);font-size:12px;padding:0 0 24px}
+</style>
+</head>
+<body>
+<header>
+  <h1>ADForge architecture</h1>
+  <p>One offline HTML file that simulates Windows Server / Active Directory administration · build b412 · 2026-12-25 · documentation only (the app never loads this page)</p>
+</header>
+<main>
+
+<section>
+  <h2>At a glance</h2>
+  <div class="stats">
+    <div class="stat"><b>1</b><small>HTML file, no network</small></div>
+    <div class="stat"><b>22</b><small>modules</small></div>
+    <div class="stat"><b>319</b><small>guided labs · 952 steps</small></div>
+    <div class="stat"><b>50</b><small>service desk tickets</small></div>
+    <div class="stat"><b>~510</b><small>simulated commands</small></div>
+    <div class="stat"><b>629</b><small>review quiz questions</small></div>
+  </div>
+</section>
+
+<section>
+  <h2>1 · What is inside ADForge.html</h2>
+  <p class="lead">The outer hub page is always loaded. The code for the modules sits in a JSON bundle and runs inside an iframe, one module at a time, each in a fresh JavaScript context.</p>
+  <svg viewBox="0 -34 1100 504" role="img" aria-label="File structure: hub page, JSON code bundle, module iframe, browser storage">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker>
+    </defs>
+    <!-- file frame -->
+    <rect x="10" y="10" width="760" height="450" rx="10" fill="#fff" stroke="#13263b" stroke-width="2"/>
+    <text x="30" y="38" font-size="16" font-weight="600" fill="#13263b">ADForge.html</text>
+    <!-- hub -->
+    <rect x="30" y="55" width="340" height="185" rx="8" fill="#e7f0fa" stroke="#0f5fa8"/>
+    <text x="46" y="80" font-size="14" font-weight="600" fill="#0f5fa8">Hub page (always loaded)</text>
+    <text x="46" y="104" font-size="13">Sign-in screen  #logon</text>
+    <text x="46" y="124" font-size="13">Server Manager-style dashboard</text>
+    <text x="46" y="144" font-size="13">14 module tiles · Open labs · Review quiz</text>
+    <text x="46" y="170" font-size="13" font-weight="600">Hub / ADHub</text>
+    <text x="46" y="190" font-size="13">open(n, section) · home() · read/write</text>
+    <text x="46" y="210" font-size="13">labTotals · next() · self-test (#selftest)</text>
+    <!-- bundle -->
+    <rect x="400" y="55" width="350" height="185" rx="8" fill="#fff3df" stroke="#9a5b00"/>
+    <text x="416" y="80" font-size="14" font-weight="600" fill="#9a5b00">JSON code bundle (gzip, unpacked on load)</text>
+    <rect x="416" y="94" width="318" height="30" rx="5" fill="#fff" stroke="#d9b27a"/>
+    <text x="428" y="114" font-size="13"><tspan font-weight="600">common</tspan>  engine, ~10,900 lines</text>
+    <rect x="416" y="130" width="318" height="30" rx="5" fill="#fff" stroke="#d9b27a"/>
+    <text x="428" y="150" font-size="13"><tspan font-weight="600">css</tspan>  Windows Server look</text>
+    <rect x="416" y="166" width="318" height="30" rx="5" fill="#fff" stroke="#d9b27a"/>
+    <text x="428" y="186" font-size="13"><tspan font-weight="600">mods[22]</tspan>  one script per module</text>
+    <rect x="416" y="202" width="318" height="30" rx="5" fill="#fff" stroke="#d9b27a"/>
+    <text x="428" y="222" font-size="13"><tspan font-weight="600">boot</tspan>  starts the module</text>
+    <!-- iframe -->
+    <rect x="30" y="275" width="720" height="165" rx="8" fill="#e3f4f2" stroke="#0e7c74"/>
+    <text x="46" y="300" font-size="14" font-weight="600" fill="#0e7c74">&lt;iframe#lab&gt;  one module at a time</text>
+    <text x="46" y="324" font-size="13">srcdoc = css + "use strict"; common + mods[n-1] + boot</text>
+    <rect x="46" y="340" width="160" height="80" rx="6" fill="#fff" stroke="#7cc0b9"/>
+    <text x="58" y="364" font-size="13" font-weight="600">SIM</text><text x="58" y="384" font-size="12" fill="#5b6675">engine + state</text><text x="58" y="402" font-size="12" fill="#5b6675">consoles, dialogs</text>
+    <rect x="220" y="340" width="160" height="80" rx="6" fill="#fff" stroke="#7cc0b9"/>
+    <text x="232" y="364" font-size="13" font-weight="600">PS</text><text x="232" y="384" font-size="12" fill="#5b6675">PowerShell + CMD</text><text x="232" y="402" font-size="12" fill="#5b6675">CMDS registry</text>
+    <rect x="394" y="340" width="160" height="80" rx="6" fill="#fff" stroke="#7cc0b9"/>
+    <text x="406" y="364" font-size="13" font-weight="600">Q</text><text x="406" y="384" font-size="12" fill="#5b6675">queries over</text><text x="406" y="402" font-size="12" fill="#5b6675">users, groups, DNS …</text>
+    <rect x="568" y="340" width="166" height="80" rx="6" fill="#fff" stroke="#7cc0b9"/>
+    <text x="580" y="364" font-size="13" font-weight="600">Module n</text><text x="580" y="384" font-size="12" fill="#5b6675">labs, tickets, quiz</text><text x="580" y="402" font-size="12" fill="#5b6675">tools (TOOLMAP)</text>
+    <!-- arrows -->
+    <path d="M200,240 L200,272" stroke="#5b6675" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+    <text x="208" y="262" font-size="12" fill="#5b6675">ADHub.open(n)</text>
+    <path d="M575,240 L575,272" stroke="#5b6675" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+    <text x="583" y="262" font-size="12" fill="#5b6675">copied into srcdoc</text>
+    <!-- storage -->
+    <rect x="820" y="120" width="260" height="210" rx="8" fill="#efeafb" stroke="#5a3fa0"/>
+    <text x="836" y="146" font-size="14" font-weight="600" fill="#5a3fa0">Browser localStorage</text>
+    <text x="836" y="170" font-size="12">prefix contoso.practical.v2.</text>
+    <text x="836" y="196" font-size="12" font-weight="600">contoso.adsim.state.v1</text>
+    <text x="836" y="213" font-size="12" fill="#5b6675">the simulated directory</text>
+    <text x="836" y="238" font-size="12" font-weight="600">contoso.adsim.progress.v1</text>
+    <text x="836" y="255" font-size="12" fill="#5b6675">labs done, resume, quiz</text>
+    <text x="836" y="280" font-size="12" font-weight="600">contoso.adsim.prefs.v1</text>
+    <text x="836" y="298" font-size="12" fill="#5b6675">fallback: memory + export JSON</text>
+    <path d="M750,360 C790,360 790,260 818,260" stroke="#5a3fa0" stroke-width="1.6" fill="none" marker-end="url(#ar)"/>
+    <text x="772" y="395" font-size="12" fill="#5a3fa0">SIM.save()</text>
+    <path d="M200,55 L200,-16 L950,-16 L950,117" stroke="#5a3fa0" stroke-width="1.6" fill="none" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+    <text x="420" y="-22" font-size="12" fill="#5a3fa0">read / write through parent.ADHub</text>
+  </svg>
+  <div class="legend">
+    <span style="--c:#e7f0fa;--b:#0f5fa8">outer page</span>
+    <span style="--c:#fff3df;--b:#9a5b00">code stored as JSON</span>
+    <span style="--c:#e3f4f2;--b:#0e7c74">running module</span>
+    <span style="--c:#efeafb;--b:#5a3fa0">saved data (keys never renamed)</span>
+  </div>
+</section>
+
+<section>
+  <h2>2 · A module on screen</h2>
+  <p class="lead">Each module looks like a Windows Server desktop. The ADForge panel on the right guides the lab; everything else imitates real tools.</p>
+  <svg viewBox="0 0 1100 430" role="img" aria-label="Module screen layout: desktop with console window and terminal window, ADForge side panel, taskbar">
+    <rect x="10" y="10" width="1080" height="410" rx="8" fill="#13263b"/>
+    <!-- desk -->
+    <rect x="20" y="20" width="790" height="350" rx="4" fill="#24476b"/>
+    <text x="34" y="42" font-size="12" fill="#b9c7d6">#deskarea · wallpaper, desktop icons · windows managed by SIM.wm (move, resize, minimise, maximise)</text>
+    <!-- main window -->
+    <rect x="40" y="56" width="560" height="200" rx="4" fill="#fff" stroke="#8aa4bf"/>
+    <rect x="40" y="56" width="560" height="26" rx="4" fill="#dfe8f2"/>
+    <text x="52" y="74" font-size="12" font-weight="600">#win-main · Active Directory Users and Computers</text>
+    <text x="52" y="98" font-size="11" fill="#5b6675">File  Action  View  Tools  Help   ◂ ▸ ↑ ⟳</text>
+    <rect x="52" y="108" width="130" height="130" fill="#f4f6f9" stroke="#c9d2dd"/>
+    <text x="60" y="126" font-size="11">scope tree</text><text x="60" y="144" font-size="11" fill="#5b6675">contoso.local</text><text x="70" y="160" font-size="11" fill="#5b6675">Users · OUs</text>
+    <rect x="188" y="108" width="270" height="130" fill="#fff" stroke="#c9d2dd"/>
+    <text x="196" y="126" font-size="11">results list (sortable, right-click)</text>
+    <rect x="464" y="108" width="124" height="130" fill="#f4f6f9" stroke="#c9d2dd"/>
+    <text x="472" y="126" font-size="11">Actions pane</text>
+    <text x="52" y="252" font-size="10" fill="#5b6675">SIM.mmc / SIM.mmcFrame · status bar</text>
+    <!-- dock -->
+    <rect x="40" y="266" width="560" height="96" rx="4" fill="#012456" stroke="#8aa4bf"/>
+    <text x="52" y="284" font-size="12" font-weight="600" fill="#fff">#dock · PowerShell | Command Prompt | Event Viewer</text>
+    <text x="52" y="306" font-size="12" fill="#e8eef5" font-family="Consolas,Menlo,monospace">PS C:\Users\Administrator&gt; Get-ADUser k.nair | Set-ADUser -Title Lead</text>
+    <text x="52" y="324" font-size="12" fill="#e8eef5" font-family="Consolas,Menlo,monospace">PS C:\Users\Administrator&gt; _</text>
+    <!-- dialog -->
+    <rect x="620" y="90" width="170" height="150" rx="4" fill="#fff" stroke="#8aa4bf"/>
+    <rect x="620" y="90" width="170" height="24" rx="4" fill="#dfe8f2"/>
+    <text x="630" y="107" font-size="11" font-weight="600">Properties dialog</text>
+    <text x="630" y="132" font-size="11" fill="#5b6675">General | Account | …</text>
+    <text x="630" y="152" font-size="11" fill="#5b6675">wizards, property sheets,</text>
+    <text x="630" y="168" font-size="11" fill="#5b6675">skins over promptDlg</text>
+    <rect x="690" y="208" width="44" height="20" rx="3" fill="#e7f0fa" stroke="#0f5fa8"/><text x="702" y="222" font-size="11">OK</text>
+    <rect x="740" y="208" width="44" height="20" rx="3" fill="#fff" stroke="#8aa4bf"/><text x="744" y="222" font-size="11">Cancel</text>
+    <!-- side panel -->
+    <rect x="820" y="20" width="260" height="350" rx="4" fill="#fff"/>
+    <rect x="820" y="20" width="260" height="30" rx="4" fill="#0e7c74"/>
+    <text x="834" y="40" font-size="13" font-weight="600" fill="#fff">#sidepanel · ADForge panel</text>
+    <text x="834" y="72" font-size="12">Module progress</text>
+    <rect x="834" y="80" width="230" height="8" rx="4" fill="#e3f4f2"/><rect x="834" y="80" width="140" height="8" rx="4" fill="#0e7c74"/>
+    <text x="834" y="112" font-size="12">Section nav  #navpane</text>
+    <rect x="834" y="124" width="230" height="230" rx="4" fill="#e3f4f2" stroke="#7cc0b9"/>
+    <text x="846" y="146" font-size="12" font-weight="600" fill="#0e7c74">Guided lab  #pl-panel</text>
+    <text x="846" y="168" font-size="12">Step 2 of 4</text>
+    <text x="846" y="186" font-size="11" fill="#5b6675">instruction + expected result</text>
+    <text x="846" y="210" font-size="11" fill="#5b6675">tool buttons (open the console)</text>
+    <text x="846" y="230" font-size="11" fill="#5b6675">Show PowerShell command</text>
+    <rect x="846" y="246" width="90" height="24" rx="3" fill="#0e7c74"/><text x="868" y="262" font-size="12" fill="#fff">Check</text>
+    <rect x="944" y="246" width="90" height="24" rx="3" fill="#fff" stroke="#0e7c74"/><text x="964" y="262" font-size="12">Next step</text>
+    <text x="846" y="296" font-size="11" fill="#5b6675">failure says actual vs expected</text>
+    <text x="846" y="314" font-size="11" fill="#5b6675">position saved (resume)</text>
+    <!-- taskbar -->
+    <rect x="20" y="378" width="1060" height="34" rx="3" fill="#1e2f44"/>
+    <rect x="28" y="384" width="56" height="22" rx="3" fill="#2f4f75"/><text x="38" y="399" font-size="11" fill="#fff">Start</text>
+    <rect x="92" y="384" width="150" height="22" rx="3" fill="#2a3e57"/><text x="100" y="399" font-size="11" fill="#b9c7d6">Search · dsa.msc …</text>
+    <text x="256" y="399" font-size="11" fill="#fff">Learning Center · one button per tool · PowerShell · CMD · Event Viewer · Modules</text>
+    <text x="1000" y="399" font-size="11" fill="#fff">clock</text>
+  </svg>
+</section>
+
+<section>
+  <h2>3 · From a command to a checked step</h2>
+  <p class="lead">Console buttons and cmdlets call the same engine functions, so the GUI and PowerShell always agree. A lab step then checks the state, not just that something was typed.</p>
+  <svg viewBox="0 0 1100 300" role="img" aria-label="Command flow from input to engine, state, evidence and validator">
+    <defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker></defs>
+    <g font-size="13">
+      <rect x="10" y="30" width="170" height="70" rx="8" fill="#e7f0fa" stroke="#0f5fa8"/>
+      <text x="24" y="56" font-weight="600">Learner types</text><text x="24" y="78" fill="#5b6675" font-size="12">PowerShell or CMD</text>
+      <rect x="10" y="190" width="170" height="70" rx="8" fill="#e7f0fa" stroke="#0f5fa8"/>
+      <text x="24" y="216" font-weight="600">Learner clicks</text><text x="24" y="238" fill="#5b6675" font-size="12">console, dialog, wizard</text>
+
+      <rect x="230" y="20" width="250" height="110" rx="8" fill="#fff3df" stroke="#9a5b00"/>
+      <text x="244" y="44" font-weight="600">execute(line)</text>
+      <text x="244" y="64" font-size="12" fill="#5b6675">confirmFor → psVars → parse</text>
+      <text x="244" y="82" font-size="12" fill="#5b6675">-WhatIf · pipeline binding (pin)</text>
+      <text x="244" y="100" font-size="12" fill="#5b6675">CMDS[name].run(seg, input)</text>
+      <text x="244" y="118" font-size="12" fill="#5b6675">formatter / psErr (5.1 errors)</text>
+
+      <rect x="230" y="180" width="250" height="90" rx="8" fill="#fff3df" stroke="#9a5b00"/>
+      <text x="244" y="204" font-weight="600">GUI action</text>
+      <text x="244" y="224" font-size="12" fill="#5b6675">SIM.act.* · decorated dialogs</text>
+      <text x="244" y="242" font-size="12" fill="#5b6675">or PS.cmdRun(line)</text>
+      <text x="244" y="260" font-size="12" fill="#5b6675">SIM.pushUndo(label)</text>
+
+      <rect x="530" y="95" width="230" height="110" rx="8" fill="#e3f4f2" stroke="#0e7c74"/>
+      <text x="544" y="120" font-weight="600">Engines → SIM.state</text>
+      <text x="544" y="140" font-size="12" fill="#5b6675">AD objects · DNS · GPO + RSoP</text>
+      <text x="544" y="158" font-size="12" fill="#5b6675">DHCP (DH) · PKI (PK) · sites</text>
+      <text x="544" y="176" font-size="12" fill="#5b6675">services · files · events</text>
+      <text x="544" y="194" font-size="12" fill="#5b6675">SIM.save() → storage</text>
+
+      <rect x="810" y="20" width="280" height="100" rx="8" fill="#efeafb" stroke="#5a3fa0"/>
+      <text x="824" y="44" font-weight="600">Evidence (lab-scoped)</text>
+      <text x="824" y="64" font-size="12" fill="#5b6675">cmd:&lt;name&gt; · tab:&lt;id&gt; · act:&lt;undo label&gt;</text>
+      <text x="824" y="82" font-size="12" fill="#5b6675">only flags set after the lab started</text>
+      <text x="824" y="100" font-size="12" fill="#5b6675">+ Security audit events (4720 …)</text>
+
+      <rect x="810" y="170" width="280" height="110" rx="8" fill="#efeafb" stroke="#5a3fa0"/>
+      <text x="824" y="194" font-weight="600">step.validate() → {ok, msg}</text>
+      <text x="824" y="214" font-size="12" fill="#5b6675">checks state first, evidence second</text>
+      <text x="824" y="232" font-size="12" fill="#5b6675">SIM.scopedValidate(step, since)</text>
+      <text x="824" y="250" font-size="12" fill="#5b6675">SIM.why: "i.kapoor is in OU=Sales,</text>
+      <text x="824" y="268" font-size="12" fill="#5b6675">expected OU=Finance."</text>
+    </g>
+    <g stroke="#5b6675" stroke-width="1.6" fill="none">
+      <path d="M180,65 L228,65" marker-end="url(#ar2)"/>
+      <path d="M180,225 L228,225" marker-end="url(#ar2)"/>
+      <path d="M480,80 C510,80 505,130 528,130" marker-end="url(#ar2)"/>
+      <path d="M480,225 C510,225 505,175 528,175" marker-end="url(#ar2)"/>
+      <path d="M480,50 L808,50" stroke-dasharray="5 4" marker-end="url(#ar2)"/>
+      <path d="M760,150 C790,150 785,220 808,220" marker-end="url(#ar2)"/>
+      <path d="M950,120 L950,168" marker-end="url(#ar2)"/>
+    </g>
+    <text x="600" y="44" font-size="11" fill="#5b6675">on success</text>
+  </svg>
+</section>
+
+<section>
+  <h2>4 · Engine areas (common)</h2>
+  <table>
+    <tr><th>Area</th><th>What it does</th><th>Key names</th></tr>
+    <tr><td>State</td><td>Seed forest contoso.local + india.contoso.local, sites Delhi / Mumbai / Bangalore, DC01–03, FS01, DHCP01, CA01 …; migrate, save, undo/redo</td><td><code>SIM.state</code> <code>migrate()</code> <code>syncMembers</code></td></tr>
+    <tr><td>Shell UI</td><td>Desktop, windows, taskbar, Start, Run, search, real tool names</td><td><code>SIM.wm</code> <code>SIM.TOOLMAP</code> <code>SIM.LAUNCH</code></td></tr>
+    <tr><td>Consoles</td><td>MMC frame: scope tree, list, Actions pane, keyboard</td><td><code>SIM.mmc</code> <code>SIM.mmcFrame</code> <code>SIM.FRAMES</code></td></tr>
+    <tr><td>Dialogs</td><td>Property sheets, wizards, skins over the original dialogs (ids unchanged)</td><td><code>SIM.propSheet</code> <code>SIM.wizSkin</code> <code>SIM.tabSkin</code> <code>SIM.formSkin</code></td></tr>
+    <tr><td>Terminal</td><td>PowerShell 5.1 + Command Prompt: pipeline, variables, help, completion, remoting, redirection</td><td><code>PS</code> <code>execute</code> <code>CMDS</code> <code>psVars</code> <code>psErr</code></td></tr>
+    <tr><td>Engines</td><td>DHCP, PKI, DNS, GPO/RSoP, replication, DFS, services, local accounts, firewall, files</td><td><code>SIM.dhcp</code> <code>SIM.pki</code> <code>SIM.rsop</code></td></tr>
+    <tr><td>Learning</td><td>Guided labs, evidence, tickets, tasks, review quiz, exams</td><td><code>SIM.modkit.module</code> <code>SIM.scopedValidate</code> <code>SIM.quiz</code></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>5 · How a change is built and shipped</h2>
+  <p class="lead">All tooling lives in a temporary scratch folder. The project only ever receives the finished ADForge.html.</p>
+  <svg viewBox="0 0 1100 230" role="img" aria-label="Build pipeline: unpack, patch, build, checks, ship">
+    <defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5b6675"/></marker></defs>
+    <rect x="10" y="10" width="1080" height="150" rx="10" fill="#f4f6f9" stroke="#c9d2dd" stroke-dasharray="6 4"/>
+    <text x="24" y="32" font-size="12" fill="#5b6675">scratchpad (never in the project)</text>
+    <g font-size="13">
+      <rect x="30" y="50" width="160" height="90" rx="8" fill="#fff" stroke="#8aa4bf"/>
+      <text x="44" y="74" font-weight="600">Unpack</text><text x="44" y="94" font-size="12" fill="#5b6675">JSON bundle →</text><text x="44" y="112" font-size="12" fill="#5b6675">rd_work/*.js, css</text>
+      <rect x="230" y="50" width="160" height="90" rx="8" fill="#fff" stroke="#8aa4bf"/>
+      <text x="244" y="74" font-weight="600">Patch</text><text x="244" y="94" font-size="12" fill="#5b6675">rd_*.py scripts</text><text x="244" y="112" font-size="12" fill="#5b6675">exact single matches</text>
+      <rect x="430" y="50" width="160" height="90" rx="8" fill="#fff" stroke="#8aa4bf"/>
+      <text x="444" y="74" font-weight="600">Build</text><text x="444" y="94" font-size="12" fill="#5b6675">build.sh → build.html</text><text x="444" y="112" font-size="12" fill="#5b6675">node --check</text>
+      <rect x="630" y="50" width="250" height="90" rx="8" fill="#fff3df" stroke="#9a5b00"/>
+      <text x="644" y="74" font-weight="600">Checks (all must pass)</text>
+      <text x="644" y="94" font-size="12" fill="#5b6675">self-test 952/952 · per-step diff</text>
+      <text x="644" y="112" font-size="12" fill="#5b6675">command, snippet, GUI, pipe sweeps</text>
+      <text x="644" y="130" font-size="12" fill="#5b6675">gate.py GREEN · guardrails</text>
+    </g>
+    <rect x="930" y="175" width="160" height="48" rx="8" fill="#e7f0fa" stroke="#0f5fa8"/>
+    <text x="946" y="204" font-size="13" font-weight="600">ADForge.html</text>
+    <g stroke="#5b6675" stroke-width="1.6" fill="none">
+      <path d="M190,95 L228,95" marker-end="url(#ar3)"/>
+      <path d="M390,95 L428,95" marker-end="url(#ar3)"/>
+      <path d="M590,95 L628,95" marker-end="url(#ar3)"/>
+      <path d="M880,95 C960,95 1010,110 1010,172" marker-end="url(#ar3)"/>
+    </g>
+    <text x="900" y="150" font-size="12" fill="#5b6675">ship.sh bN</text>
+    <text x="30" y="200" font-size="12" fill="#5b6675">Guardrails: no external URLs, no web requests, file under 4 MB, JSON parses. The original backup is never touched.</text>
+  </svg>
+</section>
+
+<section>
+  <h2>6 · Modules</h2>
+  <table>
+    <tr><th>#</th><th>Module</th><th>Labs</th><th>#</th><th>Module</th><th>Labs</th></tr>
+    <tr><td>01</td><td>AD fundamentals &amp; architecture</td><td>16</td><td>11</td><td>Security &amp; auditing</td><td>15</td></tr>
+    <tr><td>02</td><td>Windows Server &amp; DC installation</td><td>17</td><td>12</td><td>Monitoring, backup, recovery &amp; ops</td><td>15</td></tr>
+    <tr><td>03</td><td>Users, computers, groups &amp; OUs</td><td>16</td><td>13</td><td>DHCP &amp; IPAM</td><td>15</td></tr>
+    <tr><td>04</td><td>DNS for AD</td><td>20</td><td>14</td><td>AD Certificate Services (PKI)</td><td>12</td></tr>
+    <tr><td>05</td><td>Group Policy</td><td>18</td><td>15</td><td>Service accounts &amp; delegation</td><td>12</td></tr>
+    <tr><td>06</td><td>Authentication</td><td>15</td><td>16</td><td>Schema, LDAP &amp; permissions</td><td>15</td></tr>
+    <tr><td>07</td><td>FSMO &amp; Global Catalog</td><td>14</td><td>17</td><td>Capstone: Pune office</td><td>11</td></tr>
+    <tr><td>08</td><td>Sites &amp; replication</td><td>15</td><td>18</td><td>Privileged access &amp; Tier 0</td><td>13</td></tr>
+    <tr><td>09</td><td>Network resources</td><td>14</td><td>19</td><td>Forest recovery</td><td>6</td></tr>
+    <tr><td>10</td><td>Trusts &amp; hybrid identity</td><td>15</td><td>20</td><td>PowerShell automation</td><td>7</td></tr>
+  </table>
+</section>
+
+</main>
+<footer>ADForge · fictional company Contoso · all data made up · details in ARCHITECTURE.md</footer>
+</body>
+</html>
