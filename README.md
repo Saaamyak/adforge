@@ -8,7 +8,7 @@ Nothing connects to real infrastructure. All names, domains and accounts are mad
 
 ## Use it
 
-Open the live site, or download `index.html` and open it in a current browser (Chrome, Edge, Firefox 113+ or Safari 16.4+). It is one self-contained file that works offline. Progress is saved in your browser.
+Open the live site at **https://adforge-psi-eight.vercel.app**, or download `index.html` and open it in a current browser (Chrome, Edge, Firefox 113+ or Safari 16.4+). It is one self-contained file that works offline. Progress is saved in your browser.
 
 ## What is inside
 
